@@ -2,14 +2,24 @@ function Text({ title }) {
   return <p>{title}</p>
 }
 
-const componentRegistry = {
-  text: Text,
+export function Carousel({children}) {
+    return <DynamicRenderer component={children} />
 }
 
-const DynamicRenderer = ({component}) => {
+function ProductCard({title, price}) {
+    return <p>{title} : ${price}</p>
+}
+
+const componentRegistry = {
+  text: Text,
+  carousel: Carousel,
+  productCard: ProductCard
+}
+
+export default function DynamicRenderer({component}) {
     return (
         <>
-            {component.map((item, index) => {
+            {component?.map((item, index) => {
                 if(!Object.hasOwn(componentRegistry, item.type)) {
                    return <p key={index}>Unknown component: {item.type}</p>
                 }
@@ -25,4 +35,3 @@ const DynamicRenderer = ({component}) => {
     
 }
 
-export default DynamicRenderer
