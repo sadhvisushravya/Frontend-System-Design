@@ -1,0 +1,47 @@
+.product-card {
+    display: flex;
+    flex-direction: column;
+    width: 160px;
+    flex-wrap: wrap;
+    border: 1px solid black;
+    padding: 5px;
+    margin: 5px;
+}
+
+.product-img {
+    width: 150px;
+    height: 150px;
+}
+
+.products-container {
+    display: flex;
+    flex-wrap: wrap;
+    min-height: 480px;
+}
+
+.page-number {
+    padding: 10px;
+    margin: 2px;
+    border: 1px solid black;
+    cursor: pointer;
+}
+
+.pagination-container {
+    padding: 20px;
+}
+
+.arrow-pointer {
+    padding: 10px;
+    margin: 2px;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.hidden {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.active {
+    background: aqua;
+}
